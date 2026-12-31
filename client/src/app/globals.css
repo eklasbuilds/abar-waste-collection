@@ -1,0 +1,116 @@
+@import "tailwindcss";
+@plugin "daisyui" {
+  themes: false;
+}
+@plugin "daisyui/theme" {
+  name: "abar";
+  default: true;
+  prefersdark: false;
+  color-scheme: light;
+  --color-base-100: #ffffff;
+  --color-base-200: #f1f6f2;
+  --color-base-300: #d9e4dc;
+  --color-base-content: #10261f;
+  --color-primary: #0a6b47;
+  --color-primary-content: #ffffff;
+  --color-secondary: #ffc933;
+  --color-secondary-content: #10261f;
+  --color-accent: #ffc933;
+  --color-accent-content: #10261f;
+  --color-neutral: #0b3a2a;
+  --color-neutral-content: #ffffff;
+  --color-info: #1f6fa8;
+  --color-info-content: #ffffff;
+  --color-success: #0a7a50;
+  --color-success-content: #ffffff;
+  --color-warning: #ffc933;
+  --color-warning-content: #10261f;
+  --color-error: #c23a22;
+  --color-error-content: #ffffff;
+  --radius-selector: 0.375rem;
+  --radius-field: 0.5rem;
+  --radius-box: 0.75rem;
+  --border: 1px;
+  --depth: 0;
+  --noise: 0;
+}
+
+@theme inline {
+  --font-sans: var(--font-anek), system-ui, sans-serif;
+  --color-ink: #10261f;
+  --color-soft: #4a6057;
+  --color-pine: #0b3a2a;
+  --color-hivis: #ffc933;
+  --color-hivis-soft: #fff3cc;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 6rem;
+  }
+  body {
+    font-size: 1.0625rem;
+    line-height: 1.6;
+  }
+  h1,
+  h2,
+  h3 {
+    font-stretch: 112%;
+    font-weight: 700;
+    line-height: 1.12;
+    letter-spacing: -0.015em;
+    text-wrap: balance;
+  }
+  p {
+    text-wrap: pretty;
+  }
+  :focus-visible {
+    outline: 3px solid var(--color-info);
+    outline-offset: 2px;
+  }
+}
+
+@utility title-page {
+  font-size: clamp(2.25rem, 5vw, 3.5rem);
+}
+@utility title-section {
+  font-size: clamp(1.75rem, 3.4vw, 2.5rem);
+}
+@utility wrap {
+  margin-inline: auto;
+  width: 100%;
+  max-width: 76rem;
+  padding-inline: clamp(1.25rem, 4vw, 2rem);
+}
+@utility panel {
+  background: var(--color-base-100);
+  border: 1px solid var(--color-base-300);
+  border-radius: var(--radius-box);
+}
+
+/* Labels sit above fields and errors below, everywhere */
+.input,
+.select,
+.textarea {
+  width: 100%;
+  font-size: 1rem;
+}
+.btn {
+  white-space: nowrap;
+  font-weight: 600;
+  font-size: 1rem;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  ::before,
+  ::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
